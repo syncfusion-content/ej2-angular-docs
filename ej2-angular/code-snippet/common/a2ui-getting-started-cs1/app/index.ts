@@ -5,6 +5,7 @@ import {
 } from '@angular/core';
 import { ButtonComponent } from '@syncfusion/ej2-angular-buttons';
 import { SyncfusionA2UIProvider } from '@syncfusion/ej2-angular-a2ui';
+import type { A2uiMessage } from '@a2ui/web_core/v0_9';
 
 @Component({
   standalone: true,
@@ -30,8 +31,8 @@ import { SyncfusionA2UIProvider } from '@syncfusion/ej2-angular-a2ui';
     }
   `,
 })
-export class AppComponent {
-  protected readonly messages = signal<unknown[] | null>(null);
+export class App {
+  protected readonly messages = signal<A2uiMessage[] | null>(null);
 
   protected renderGrid(): void {
     this.messages.set([
@@ -50,7 +51,7 @@ export class AppComponent {
             { id: 'root', component: 'Column', children: ['grid1'] },
             {
               id: 'grid1',
-              component: 'SyncfusionGrid',
+              component: 'SyncfusionDataGrid',
               width: '100%',
               height: '320px',
               dataSource: { path: '/rows' },

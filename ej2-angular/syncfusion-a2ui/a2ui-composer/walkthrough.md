@@ -115,7 +115,7 @@ The **Create** page is the entry point. It exists to convert an idea, prompt or 
 **What you do here**
 
 1. Browse A2UI layout primitives (`Column`, `Row`, `Text`, `Image`, `Icon`, `Divider`, …).
-2. Browse Syncfusion EJ2 adapters (50+ components, including `SyncfusionDataGrid`, `SyncfusionChart`, `SyncfusionScheduler`, `SyncfusionDropDownList`, `SyncfusionTextBox`, …).
+2. Browse Syncfusion EJ2 adapters (100+ components, including `SyncfusionDataGrid`, `SyncfusionChart`, `SyncfusionScheduler`, `SyncfusionDropDownList`, `SyncfusionTextBox`, …).
 3. Click any component to see its reference card: description, props, defaults, sample output.
 4. Use **Open in Workspace** to try it, or **Copy JSON, paste into the Workspace** to drop it into a surface you are editing.
 

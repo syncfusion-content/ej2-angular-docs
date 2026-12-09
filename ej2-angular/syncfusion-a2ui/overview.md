@@ -26,7 +26,7 @@ The protocol specifies four message types — `createSurface`, `updateComponents
 
 The package provides the Syncfusion implementation of the rendering layer:
 
-- Ships a catalog of [more than 50 Syncfusion EJ2 Angular adapters](./supported-components) that implement the A2UI component contract.
+- Ships a catalog of [more than 100 Syncfusion EJ2 Angular adapters](./supported-components) that implement the A2UI component contract.
 - Validates every message against a Zod schema at runtime, so malformed agent output is rejected with a clear error instead of failing silently.
 - Binds the data and user actions between Syncfusion widgets and the A2UI `DataModel` automatically.
 - Provides a `<syncfusion-a2ui-provider>` renderer that wraps the resulting surface in an error boundary.

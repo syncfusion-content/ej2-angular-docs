@@ -14,8 +14,6 @@ The **Syncfusion<sup style="font-size:70%">&reg;</sup> CLI** is a command-line t
 
 For Angular development, the Syncfusion<sup style="font-size:70%">&reg;</sup> CLI scaffolds the Angular project and then layers on the recommended Syncfusion project structure, predefined templates, and the required component setup. By using the Syncfusion<sup style="font-size:70%">&reg;</sup> CLI, developers can reduce manual configuration effort and quickly start building Angular projects with a recommended project structure, predefined templates, and the required component setup.
 
-> The `@syncfusion/syncfusion-cli` package has been deprecated to follow the standard package naming convention. Please use the latest `@syncfusion/cli` package instead. Future updates and new features will be available only in `@syncfusion/cli`. Uninstall the older package and upgrade to the latest package.
-
 ## Prerequisites
 
 - [Node.js 24+](https://nodejs.org/en) (LTS recommended).
@@ -36,7 +34,7 @@ Install the Syncfusion<sup style="font-size:70%">&reg;</sup> CLI globally from n
 
 {% tabs %}
 {% highlight bash tabtitle="CMD" %}
-npm install -g @syncfusion/cli
+npm install -g @syncfusion/syncfusion-cli
 {% endhighlight %}
 {% endtabs %}
 
@@ -49,8 +47,6 @@ or
 sf -v
 {% endhighlight %}
 {% endtabs %}
-
-> If you have the previous `@syncfusion/syncfusion-cli` package installed, use this `npm uninstall -g @syncfusion/syncfusion-cli` command to uninstall it before installing `@syncfusion/cli` to avoid installation failures.
 
 ## Interactive Mode
 
@@ -68,7 +64,7 @@ The interactive menu displays the available CLI actions grouped by category.
 
 ```bash
  ──────────────────────────────────────────────────────────────
-  Syncfusion CLI                                     v1.0.0
+  Syncfusion CLI                                     v2.0.0
  ──────────────────────────────────────────────────────────────
 
 ? What would you like to do? (Use arrow keys)
@@ -464,7 +460,7 @@ If the installed CLI version is outdated, the command displays the following com
 
 {% tabs %}
 {% highlight bash tabtitle="CMD" %}
-npm i -g @syncfusion/cli
+npm i -g @syncfusion/syncfusion-cli
 {% endhighlight %}
 {% endtabs %}
 
