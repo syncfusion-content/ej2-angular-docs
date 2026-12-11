@@ -1,0 +1,114 @@
+<ejs-ribbon id="ribbon" activeLayout="Simplified">
+    <e-ribbon-tabs>
+        <e-ribbon-tab header="Home">
+            <e-ribbon-groups>
+                <e-ribbon-group header="Undo" groupIconCss="e-icons e-undo">
+                    <e-ribbon-collections>
+                        <e-ribbon-collection>
+                            <e-ribbon-items>
+                                <e-ribbon-item type="Button" [overflowPriority]="critical" [buttonSettings]="undoButton" [ribbonTooltipSettings]="undoTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="high" [buttonSettings]="redoButton" [ribbonTooltipSettings]="redoTip">
+                                </e-ribbon-item>
+                            </e-ribbon-items>
+                        </e-ribbon-collection>
+                    </e-ribbon-collections>
+                </e-ribbon-group>
+                <e-ribbon-group header="Clipboard" groupIconCss="e-icons e-paste" enableGroupOverflow=true>
+                    <e-ribbon-collections>
+                        <e-ribbon-collection>
+                            <e-ribbon-items>
+                                <e-ribbon-item type="SplitButton" [overflowPriority]="high" [splitButtonSettings]="pasteButton" [ribbonTooltipSettings]="pasteTip">
+                                </e-ribbon-item>
+                            </e-ribbon-items>
+                        </e-ribbon-collection>
+                        <e-ribbon-collection>
+                            <e-ribbon-items>
+                                <e-ribbon-item type="Button" [overflowPriority]="low" [buttonSettings]="cutButton" [ribbonTooltipSettings]="cutTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="overflowFirst" [buttonSettings]="copyButton" [ribbonTooltipSettings]="copyTip">
+                                </e-ribbon-item>
+                            </e-ribbon-items>
+                        </e-ribbon-collection>
+                    </e-ribbon-collections>
+                </e-ribbon-group>
+                <e-ribbon-group header="Font" groupIconCss="e-icons e-bold" enableGroupOverflow=true>
+                    <e-ribbon-collections>
+                        <e-ribbon-collection>
+                            <e-ribbon-items>
+                                <e-ribbon-item type="Button" [overflowPriority]="critical" [buttonSettings]="boldButton" [ribbonTooltipSettings]="boldTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="critical" [buttonSettings]="italicButton" [ribbonTooltipSettings]="italicTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="medium" [buttonSettings]="underlineButton" [ribbonTooltipSettings]="underlineTip">
+                                </e-ribbon-item>
+                            </e-ribbon-items>
+                        </e-ribbon-collection>
+                    </e-ribbon-collections>
+                </e-ribbon-group>
+                <e-ribbon-group header="Paragraph" groupIconCss="e-icons e-align-center">
+                    <e-ribbon-collections>
+                        <e-ribbon-collection>
+                            <e-ribbon-items>
+                                <e-ribbon-item type="Button" [overflowPriority]="low" [buttonSettings]="decreaseIndentButton" [ribbonTooltipSettings]="decreaseIndentTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="overflowFirst" [buttonSettings]="increaseIndentButton" [ribbonTooltipSettings]="increaseIndentTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="medium" [buttonSettings]="paragraphButton" [ribbonTooltipSettings]="paragraphTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="high" [buttonSettings]="alignLeftButton" [ribbonTooltipSettings]="alignLeftTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="critical" [buttonSettings]="alignCenterButton" [ribbonTooltipSettings]="alignCenterTip">
+                                </e-ribbon-item>
+                            </e-ribbon-items>
+                        </e-ribbon-collection>
+                    </e-ribbon-collections>
+                </e-ribbon-group>
+                <e-ribbon-group header="View" groupIconCss="e-icons e-print">
+                    <e-ribbon-collections>
+                        <e-ribbon-collection>
+                            <e-ribbon-items>
+                                <e-ribbon-item type="Button" [overflowPriority]="low" [buttonSettings]="readModeButton" [ribbonTooltipSettings]="readModeTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="medium" [buttonSettings]="printLayoutButton" [ribbonTooltipSettings]="printLayoutTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="high" [buttonSettings]="zoomInButton" [ribbonTooltipSettings]="zoomInTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="critical" [buttonSettings]="zoomOutButton" [ribbonTooltipSettings]="zoomOutTip">
+                                </e-ribbon-item>
+                            </e-ribbon-items>
+                        </e-ribbon-collection>
+                    </e-ribbon-collections>
+                </e-ribbon-group>
+                <e-ribbon-group header="Editing" groupIconCss="e-icons e-edit">
+                    <e-ribbon-collections>
+                        <e-ribbon-collection>
+                            <e-ribbon-items>
+                                <e-ribbon-item type="Button" [overflowPriority]="high" [buttonSettings]="findButton" [ribbonTooltipSettings]="findTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="medium" [buttonSettings]="replaceButton" [ribbonTooltipSettings]="replaceTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="low" [buttonSettings]="selectButton" [ribbonTooltipSettings]="selectTip">
+                                </e-ribbon-item>
+                            </e-ribbon-items>
+                        </e-ribbon-collection>
+                    </e-ribbon-collections>
+                </e-ribbon-group>
+                <e-ribbon-group header="Insert" groupIconCss="e-icons e-table">
+                    <e-ribbon-collections>
+                        <e-ribbon-collection>
+                            <e-ribbon-items>
+                                <e-ribbon-item type="Button" [overflowPriority]="overflowFirst" [buttonSettings]="tableButton" [ribbonTooltipSettings]="tableTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="critical" [buttonSettings]="newCommentButton" [ribbonTooltipSettings]="newCommentTip">
+                                </e-ribbon-item>
+                                <e-ribbon-item type="Button" [overflowPriority]="medium" [buttonSettings]="linkButton" [ribbonTooltipSettings]="linkTip">
+                                </e-ribbon-item>
+                            </e-ribbon-items>
+                        </e-ribbon-collection>
+                    </e-ribbon-collections>
+                </e-ribbon-group>
+            </e-ribbon-groups>
+        </e-ribbon-tab>
+    </e-ribbon-tabs>
+</ejs-ribbon>
