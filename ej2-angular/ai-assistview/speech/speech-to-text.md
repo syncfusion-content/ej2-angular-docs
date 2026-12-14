@@ -41,7 +41,7 @@ You can enable speech-to-text support using the [speechToTextSettings](../api/ai
 
 ## Configure speech recognition language
 
-The [lang](../api/ai-assistview#speechtotextsettings) property allows you to set the language code for speech recognition. By default, it uses the browser's language settings, but you can specify a custom language code (e.g., 'en-US', 'es-ES', 'fr-FR', etc.). This ensures that the speech recognition engine recognizes and transcribes speech in the specified language accurately.
+The [lang](../api/ai-assistview#speechtotextsettings) property allows you to set the language code for speech recognition. By default, it is `en-US`, but you can specify a custom language code (e.g., 'en-US', 'es-ES', 'fr-FR', etc.). This ensures that the speech recognition engine recognizes and transcribes speech in the specified language accurately.
 
 ## Configure speech button settings
 

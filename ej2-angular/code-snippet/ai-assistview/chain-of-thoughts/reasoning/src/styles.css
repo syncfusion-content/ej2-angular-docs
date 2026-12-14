@@ -1,0 +1,14 @@
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/ai-assistview/index.css';
+
+#wrapper {
+  height: 620px;
+  width: 70vw;
+  margin: 0 auto;
+}
+
+@media only screen and (max-width: 750px) {
+  #wrapper {
+    width: 100%;
+  }
+}
+

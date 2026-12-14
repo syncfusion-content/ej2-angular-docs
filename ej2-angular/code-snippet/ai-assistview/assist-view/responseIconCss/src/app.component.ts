@@ -10,14 +10,14 @@ import { PromptRequestEventArgs } from '@syncfusion/ej2-interactive-chat';
     standalone: true,
     selector: 'app-root',
     // specifies the template string for the AI AssistView component
-    template: `<div ejs-aiassistview #aiAssistViewComponent [prompts]="promptsData" [responseIconCss]="responseIconCss" (promptRequest)="onPromptRequest($event)"></div>`
+    template: `<div ejs-aiassistview #aiAssistViewComponent [prompts]="promptsData" [assistantIcon]="assistantIcon" (promptRequest)="onPromptRequest($event)"></div>`
 })
 
 export class AppComponent {
     @ViewChild('aiAssistViewComponent')
     public aiAssistViewComponent!: AIAssistViewComponent;
   
-    public responseIconCss: string = 'e-icons e-bullet-4';
+    public assistantIcon: string = 'e-icons e-bullet-4';
   
     public promptsData = [
         {

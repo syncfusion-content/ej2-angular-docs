@@ -43,7 +43,7 @@ To integrate **LiteLLM** with the **Syncfusion AI AssistView** component, update
 
 In the following example:
 
-* The [promptRequest](https://ej2.syncfusion.com/angular/documentation/api/ai-assistview/aiassistviewmodel#promptrequest) event sends the user prompt to the LiteLLM proxy at `/v1/chat/completions`. 
+* The [promptRequest](https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptrequest) event sends the user prompt to the LiteLLM proxy at `/v1/chat/completions`. 
 * The proxy uses the **model alias** defined in `config.yaml` (e.g., `openai/gpt-4o-mini`) and routes the request to the actual LLM provider. 
 * The response is parsed as **Markdown** using the `marked` library and displayed in the AI AssistView component.
 

@@ -112,7 +112,7 @@ export class AppComponent {
 
 ### Setting iconCss
 
-You can customize the view icons using the [iconCss](../api/ai-assistview/assistViewModel#iconcss) property. By default the `e-assistview-icon` class is added as built-in header icon for the AI AssistView.
+You can customize the view icons using the [iconCss](../api/ai-assistview/assistViewModel#iconcss) property. When `iconCss` is empty, a default grid icon is shown for the view in the header.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -189,7 +189,7 @@ The [viewTemplate](../api/ai-assistview/assistViewModel#viewtemplate) property a
 
 ## Setting activeView
 
-You can use the [activeView](../api/ai-assistview#activeview) property to specify which view should be displayed when the AI AssistView component initializes. By default, the first view (index 0) is set as active.
+You can use the [activeView](../api/ai-assistview#activeview) property to specify which view should be displayed when the AI AssistView component initializes. By default, `activeView` is `0`, which is the conversation (the chat view).
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
