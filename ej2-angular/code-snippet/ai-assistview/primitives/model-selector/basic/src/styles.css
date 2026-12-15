@@ -1,0 +1,11 @@
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/ai-assistview/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/button/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/drop-down-button/index.css';
+#wrapper {
+  margin: 0 auto;
+}
+.primitive-model-selector { display: flex; align-items: center; justify-content: center; min-height: 340px; }
+.primitive-model-selector .demo-section { width: 640px; max-width: 100%; }
+.primitive-model-selector .demo-composer { border: 1px solid #c8c8c8; border-radius: 12px; padding: 8px; max-width: 640px; }
+.primitive-model-selector .demo-composer textarea { width: 100%; box-sizing: border-box; border: 0; resize: none; font: inherit; outline: none; }
+.primitive-model-selector .demo-composer-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

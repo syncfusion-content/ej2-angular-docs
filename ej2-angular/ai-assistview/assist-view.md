@@ -28,7 +28,7 @@ The [prompt](https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#
 
 ## Setting prompt placeholder
 
-The [promptPlaceholder](../api/ai-assistview#promptplaceholder) property defines the placeholder text displayed in the prompt textarea when it's empty. The default placeholder text is `Type prompt for assistance...`.
+The [promptPlaceholder](../api/ai-assistview#promptplaceholder) property defines the placeholder text displayed in the prompt textarea when it's empty. The default placeholder text is `Ask anything...`.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -78,6 +78,38 @@ You can use markdown syntax like **bold**, *italic*, headings, lists, code block
 
 {% previewsample "page.domainurl/samples/ai-assistview/assist-view/markdown-prompt" %}
 
+## Prompt history recall
+
+Users can keep typing while the assistant is responding. Their messages wait in a queue, or join the running response, and users can recall earlier prompts with the keyboard.
+
+### Message queue
+
+The [allowMessageQueue](../api/ai-assistview#allowmessagequeue) property controls whether messages sent while a response runs wait in a queue. They are sent when the response completes. The default value is `true`. When it is `false`, a message sent while a response runs is not queued: it stays in the input, and the user sends it after the response finishes.
+
+The [messageQueued](../api/ai-assistview#messagequeued) event fires when a message is queued. Its payload contains the `queueId`, the `text` and the `position` in the queue.
+
+The `clearQueue` method removes the queued messages of the open conversation.
+
+### Steering a running response
+
+The [steering](../api/ai-assistview#steering) property controls whether messages sent while a response runs join it at the next model turn. It is `null` by default, which uses the provider's `steering` option, and that option is on by default. The `allowMessageQueue` property decides what happens to messages that do not join the response.
+
+The [steerRequest](../api/ai-assistview#steerrequest) event fires when the user sends a message to the running response. It is used with your own back end. Without a handler for this event, such messages are queued.
+
+### Recalling earlier prompts
+
+Users recall earlier prompts with the arrow keys, like a terminal:
+
+- Press ↑ in an empty input to show the previous prompt. While a prompt is shown, ↑ moves to earlier prompts when the cursor is at the start of the input.
+- Press ↓ while a prompt is shown, with the cursor at the end of the input, to move to the next prompt.
+- Press ↓ after the newest prompt to restore the draft that was being typed.
+
+Typing ends recall. This behavior is built in and has no property.
+
+### Limiting prompt length
+
+The [promptMaxLength](../api/ai-assistview#promptmaxlength) property sets the longest prompt, in characters, that can be sent. A longer text shows a message, and the Send button stays disabled. The default value of `0` uses the server's limit, or 32000 characters when the server sets none.
+
 ## Configuring prompt suggestions
 
 The [promptSuggestions](../api/ai-assistview#promptsuggestions) property provides users with helpful suggestions that can appear initially or on-demand. These suggestions help users formulate better prompts and discover available functionality, enhancing the overall user experience.
@@ -126,9 +158,9 @@ The [promptIconCss](../api/ai-assistview#prompticoncss) property enables customi
 
 {% previewsample "page.domainurl/samples/ai-assistview/assist-view/promptIconCss" %}
 
-## Adding response iconCss
+## Adding assistant icon
 
-The [responseIconCss](../api/ai-assistview#responseiconcss) property allows customization of the AI assistant avatar that appears alongside AI responses. By default, the `e-assistview-icon` class is added as the built-in AI AssistView response icon.
+The [assistantIcon](../api/ai-assistview#assistanticon) property allows customization of the AI assistant icon that appears alongside AI responses. It accepts an image URL or icon CSS classes. When empty, the default AI AssistView icon is shown.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -173,3 +205,18 @@ You can use the [enableScrollToBottom](../api/ai-assistview#enablescrolltobottom
 {% endtabs %}
 
 {% previewsample "page.domainurl/samples/ai-assistview/assist-view/scroll-to-bottom" %}
+
+## Related topics
+
+- [Agent and model settings](./agent-and-model-settings)
+- [Budgets and usage](./budgets-and-usage)
+- [Checkpoints](./checkpoints)
+- [Citations](./citations)
+- [Connectors and skills](./connectors-and-skills)
+- [Conversation history](./conversation-history)
+- [File preview](./file-preview)
+- [Math equations](./math-equations)
+- [Mermaid diagrams](./mermaid-diagrams)
+- [Permission modes](./permission-modes)
+- [Quote reply](./quote-reply)
+- [Voice mode](./speech/voice-mode)

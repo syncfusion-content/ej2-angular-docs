@@ -1,7 +1,6 @@
 import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
 import { Component, ViewChild } from '@angular/core';
-import { AIAssistViewComponent } from '@syncfusion/ej2-angular-interactive-chat';
-import { UploadingEventArgs } from '@syncfusion/ej2-inputs';
+import { AIAssistViewComponent, BeforeAttachmentUploadEventArgs } from '@syncfusion/ej2-angular-interactive-chat';
 
 @Component({
     imports: [ AIAssistViewModule ],
@@ -15,7 +14,7 @@ export class AppComponent {
     @ViewChild('aiAssistViewComponent')
     public aiAssistViewComponent!: AIAssistViewComponent;
 
-    public onBeforeAttachmentUpload = (args: UploadingEventArgs) => {
+    public onBeforeAttachmentUpload = (args: BeforeAttachmentUploadEventArgs) => {
         // Your required action here
     };
     public onPromptRequest = () => {

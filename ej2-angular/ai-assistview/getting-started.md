@@ -198,6 +198,353 @@ npx http-server dist
 
 Then open the URL displayed in the terminal.
 
+## Configure AI Providers
+
+The AI AssistView sends each prompt to an AI provider. Every provider ships in the `@syncfusion/ej2-interactive-chat` package, which is installed with `@syncfusion/ej2-angular-interactive-chat`, so no extra package is needed. Create a provider instance and assign it to the [provider](../api/ai-assistview#provider) property of the AI AssistView component.
+
+Each server-side provider needs a server endpoint that holds the API key. The provider classes need no vendor SDK; the Amazon Bedrock route is the exception and imports the AWS SDK. Chrome AI runs on the device and needs no endpoint. Check `ChromeAIProvider.isSupported()` before you use it, because only supported browsers offer the built-in model.
+
+### Add a server endpoint
+
+The `url` of a provider is a route on your server. The provider posts the request body of the AI service to `url` plus the service path, for example `/messages` for Anthropic and `/chat/completions` for OpenAI-compatible services. The endpoint adds the API key, sends the body to the service and streams the answer back, so the key never reaches the browser. The following endpoints are Next.js route handlers. The `params` Promise in the dynamic routes needs Next.js 15 or later. Except for Amazon Bedrock, the route forwards the upstream stream unchanged. The Bedrock route converts the AWS event stream into server-sent events, which is the format the provider reads.
+
+Choose the provider:
+
+{% tabs %}
+{% highlight ts tabtitle="OpenAI" %}
+// /app/ai/openai/responses/route.ts
+export const maxDuration = 30;
+
+export async function POST(req: Request) {
+  const upstream = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+    },
+    body: await req.text(),
+    signal: req.signal,
+  });
+  return new Response(upstream.body, {
+    status: upstream.status,
+    headers: { "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream" },
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="OpenAI-compatible" %}
+// /app/ai/groq/chat/completions/route.ts
+// Groq is shown. For Azure OpenAI, Fireworks, Mistral, DeepSeek, xAI or OpenRouter,
+// change the service URL and the key.
+export const maxDuration = 30;
+
+export async function POST(req: Request) {
+  const upstream = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+    },
+    body: await req.text(),
+    signal: req.signal,
+  });
+  return new Response(upstream.body, {
+    status: upstream.status,
+    headers: { "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream" },
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Anthropic" %}
+// /app/ai/anthropic/messages/route.ts
+export const maxDuration = 30;
+
+export async function POST(req: Request) {
+  const upstream = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": process.env.ANTHROPIC_API_KEY!,
+      "anthropic-version": "2023-06-01",
+    },
+    body: await req.text(),
+    signal: req.signal,
+  });
+  return new Response(upstream.body, {
+    status: upstream.status,
+    headers: { "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream" },
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Gemini" %}
+// /app/ai/gemini/[model]/route.ts
+// The provider posts to /ai/gemini/<model>:streamGenerateContent
+export const maxDuration = 30;
+
+export async function POST(
+  req: Request,
+  { params }: { params: Promise<{ model: string }> },
+) {
+  const { model } = await params;
+  if (!/^[\w.-]+:streamGenerateContent$/.test(model)) {
+    return new Response("Unknown route", { status: 404 });
+  }
+  const upstream = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}?alt=sse`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": process.env.GEMINI_API_KEY!,
+      },
+      body: await req.text(),
+      signal: req.signal,
+    },
+  );
+  return new Response(upstream.body, {
+    status: upstream.status,
+    headers: { "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream" },
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Cohere" %}
+// /app/ai/cohere/chat/route.ts
+export const maxDuration = 30;
+
+export async function POST(req: Request) {
+  const upstream = await fetch("https://api.cohere.com/v2/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.COHERE_API_KEY}`,
+    },
+    body: await req.text(),
+    signal: req.signal,
+  });
+  return new Response(upstream.body, {
+    status: upstream.status,
+    headers: { "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream" },
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Amazon Bedrock" %}
+// npm install @aws-sdk/client-bedrock-runtime
+// /app/ai/bedrock/[modelId]/converse-stream/route.ts
+import {
+  BedrockRuntimeClient,
+  ConverseStreamCommand,
+} from "@aws-sdk/client-bedrock-runtime";
+
+export const maxDuration = 30;
+
+const client = new BedrockRuntimeClient({ region: process.env.AWS_REGION });
+
+export async function POST(
+  req: Request,
+  { params }: { params: Promise<{ modelId: string }> },
+) {
+  const { modelId } = await params;
+  const body = await req.json();
+  const response = await client.send(
+    new ConverseStreamCommand({ ...body, modelId: decodeURIComponent(modelId) }),
+    { abortSignal: req.signal },
+  );
+
+  // The provider reads server-sent events: one event per Bedrock stream event.
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      for await (const event of response.stream!) {
+        const [name, payload] = Object.entries(event)[0];
+        controller.enqueue(encoder.encode(`event: ${name}\ndata: ${JSON.stringify(payload)}\n\n`));
+      }
+      controller.close();
+    },
+  });
+  return new Response(stream, { headers: { "Content-Type": "text/event-stream" } });
+}
+{% endhighlight %}
+{% endtabs %}
+
+> **Note:** The request body and the tools come from the browser, so treat them as untrusted input. Authenticate the endpoint, and limit the size and rate of requests, before you deploy.
+
+Pass the provider class and the `url` that match each route:
+
+| Provider class | Route file | `url` to pass |
+|---|---|---|
+| `OpenAIProvider` | `app/ai/openai/responses/route.ts` | `/ai/openai/responses`, called directly |
+| `OpenAICompatibleProvider` | `app/ai/groq/chat/completions/route.ts` | `/ai/groq`, with `/chat/completions` appended |
+| `AnthropicProvider` | `app/ai/anthropic/messages/route.ts` | `/ai/anthropic`, with `/messages` appended |
+| `GeminiProvider` | `app/ai/gemini/[model]/route.ts` | `/ai/gemini`, with `/<model>:streamGenerateContent` appended |
+| `CohereProvider` | `app/ai/cohere/chat/route.ts` | `/ai/cohere`, with `/chat` appended |
+| `BedrockProvider` | `app/ai/bedrock/[modelId]/converse-stream/route.ts` | `/ai/bedrock`, with `/<model>/converse-stream` appended |
+
+### Define environment variables
+
+Add the credentials of your provider to **.env.local** in the project root. The server endpoints above read these names. Replace the placeholder values with your own keys, and do not commit the file to source control.
+
+{% tabs %}
+{% highlight bash tabtitle="OpenAI" %}
+OPENAI_API_KEY="your-openai-api-key"
+{% endhighlight %}
+{% highlight bash tabtitle="Groq" %}
+GROQ_API_KEY="your-groq-api-key"
+{% endhighlight %}
+{% highlight bash tabtitle="Anthropic" %}
+ANTHROPIC_API_KEY="your-anthropic-api-key"
+{% endhighlight %}
+{% highlight bash tabtitle="Gemini" %}
+GEMINI_API_KEY="your-gemini-api-key"
+{% endhighlight %}
+{% highlight bash tabtitle="Cohere" %}
+COHERE_API_KEY="your-cohere-api-key"
+{% endhighlight %}
+{% highlight bash tabtitle="AWS" %}
+AWS_ACCESS_KEY_ID="your-aws-access-key-id"
+AWS_SECRET_ACCESS_KEY="your-aws-secret-access-key"
+AWS_REGION="us-east-1"
+{% endhighlight %}
+{% highlight bash tabtitle="Chrome AI" %}
+# No environment variables. Chrome AI runs in the browser and needs no API key.
+{% endhighlight %}
+{% endtabs %}
+
+### Angular component examples
+
+Create the provider with the `url` of its server endpoint, and bind it to the `provider` property of the AI AssistView component. Each example below is the complete **src/app/app.component.ts** file for that provider.
+
+{% tabs %}
+{% highlight ts tabtitle="OpenAI" %}
+import { Component } from '@angular/core';
+import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+
+@Component({
+  imports: [AIAssistViewModule],
+  standalone: true,
+  selector: 'app-root',
+  template: `<ejs-aiassistview id="aiAssistView" [provider]="provider" height="450px"></ejs-aiassistview>`
+})
+export class AppComponent {
+  public provider: any = new OpenAIProvider({
+    url: '/ai/openai/responses',
+    defaultModel: 'gpt-5-mini'
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Groq" %}
+import { Component } from '@angular/core';
+import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
+import { OpenAICompatibleProvider } from '@syncfusion/ej2-interactive-chat';
+
+@Component({
+  imports: [AIAssistViewModule],
+  standalone: true,
+  selector: 'app-root',
+  template: `<ejs-aiassistview id="aiAssistView" [provider]="provider" height="450px"></ejs-aiassistview>`
+})
+export class AppComponent {
+  // Groq uses the OpenAI-compatible Chat Completions API. The provider appends /chat/completions to the url.
+  public provider: any = new OpenAICompatibleProvider({
+    url: '/ai/groq',
+    defaultModel: 'llama-3.3-70b-versatile'
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Anthropic" %}
+import { Component } from '@angular/core';
+import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
+import { AnthropicProvider } from '@syncfusion/ej2-interactive-chat';
+
+@Component({
+  imports: [AIAssistViewModule],
+  standalone: true,
+  selector: 'app-root',
+  template: `<ejs-aiassistview id="aiAssistView" [provider]="provider" height="450px"></ejs-aiassistview>`
+})
+export class AppComponent {
+  public provider: any = new AnthropicProvider({
+    url: '/ai/anthropic',
+    defaultModel: 'claude-sonnet-4-5'
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Gemini" %}
+import { Component } from '@angular/core';
+import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
+import { GeminiProvider } from '@syncfusion/ej2-interactive-chat';
+
+@Component({
+  imports: [AIAssistViewModule],
+  standalone: true,
+  selector: 'app-root',
+  template: `<ejs-aiassistview id="aiAssistView" [provider]="provider" height="450px"></ejs-aiassistview>`
+})
+export class AppComponent {
+  public provider: any = new GeminiProvider({
+    url: '/ai/gemini',
+    defaultModel: 'gemini-2.5-flash'
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Cohere" %}
+import { Component } from '@angular/core';
+import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
+import { CohereProvider } from '@syncfusion/ej2-interactive-chat';
+
+@Component({
+  imports: [AIAssistViewModule],
+  standalone: true,
+  selector: 'app-root',
+  template: `<ejs-aiassistview id="aiAssistView" [provider]="provider" height="450px"></ejs-aiassistview>`
+})
+export class AppComponent {
+  public provider: any = new CohereProvider({
+    url: '/ai/cohere',
+    defaultModel: 'command-a-03-2025'
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Amazon Bedrock" %}
+import { Component } from '@angular/core';
+import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
+import { BedrockProvider } from '@syncfusion/ej2-interactive-chat';
+
+@Component({
+  imports: [AIAssistViewModule],
+  standalone: true,
+  selector: 'app-root',
+  template: `<ejs-aiassistview id="aiAssistView" [provider]="provider" height="450px"></ejs-aiassistview>`
+})
+export class AppComponent {
+  public provider: any = new BedrockProvider({
+    url: '/ai/bedrock',
+    defaultModel: 'us.anthropic.claude-sonnet-4-5-20250929-v1:0'
+  });
+}
+{% endhighlight %}
+{% highlight ts tabtitle="Chrome AI" %}
+import { Component } from '@angular/core';
+import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
+import { ChromeAIProvider } from '@syncfusion/ej2-interactive-chat';
+
+@Component({
+  imports: [AIAssistViewModule],
+  standalone: true,
+  selector: 'app-root',
+  template: `
+    @if (supported) {
+      <ejs-aiassistview id="aiAssistView" [provider]="provider" height="450px"></ejs-aiassistview>
+    } @else {
+      <p>Chrome built-in AI is not available in this browser.</p>
+    }`
+})
+export class AppComponent {
+  // Chrome AI needs no server endpoint and no API key. Check support before you render the component.
+  public supported: boolean = ChromeAIProvider.isSupported();
+  public provider: any = new ChromeAIProvider();
+}
+{% endhighlight %}
+{% endtabs %}
+
 ## Troubleshooting
 
 - **AI AssistView styles are not applied:** Ensure the required Syncfusion theme CSS is imported in `src/styles.css`.

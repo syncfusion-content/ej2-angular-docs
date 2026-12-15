@@ -388,6 +388,32 @@ In the following example, AI AssistView renders with built-in toolbar items.
 
 {% previewsample "page.domainurl/samples/ai-assistview/assist-view/prompts" %}
 
+Response feedback lets users rate each response as helpful or unhelpful. A negative rating can include the reasons and a comment, so the feedback tells you what went wrong.
+
+The [enableFeedback](../api/ai-assistview#enablefeedback) property controls whether users can rate responses. The default value is `true`. Set it to `false` to hide the rating actions.
+
+The rating is stored on the response in the [prompts](../api/ai-assistview#prompts) collection:
+
+| Field | Description |
+|---|---|
+| `isResponseHelpful` | `true` when the response was rated helpful, `false` when it was rated unhelpful, and `null` when it was not rated. |
+| `feedbackReasons` | Reasons of an unhelpful rating: `notFactual`, `didntFollow`, `wrongTool`, `tooLong` or `formatting`. |
+| `feedbackComment` | Free text the user added to the rating. |
+
+Set these fields when you load a conversation to show an earlier rating. The [responseFeedback](../api/ai-assistview#responsefeedback) event fires when the user rates a response, and reports new ratings. Use it to send the rating to your own analytics or to your back end.
+
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+{% include code-snippet/ai-assistview/toolbar-items/response-feedback/src/app.component.ts %}
+{% endhighlight %}
+
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/ai-assistview/toolbar-items/response-feedback/src/main.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "page.domainurl/samples/ai-assistview/toolbar-items/response-feedback" %}
+
 #### Setting width
 
 You can use the [width](../api/ai-assistview/responseToolbarSettingsModel#width) property to set the width of the response toolbar in the AI AssistView.

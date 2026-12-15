@@ -1,0 +1,10 @@
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/emoji-picker/index.css";
+
+#container {
+    margin: 50px auto;
+}
+
+.e-custom-icon::before {
+    content: '\1F60A';
+    font-size: 18px;
+}

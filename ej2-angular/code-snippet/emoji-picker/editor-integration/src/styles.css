@@ -1,0 +1,17 @@
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/emoji-picker/index.css";
+
+#container {
+    margin: 50px auto;
+}
+
+#message {
+    width: 320px;
+    height: 100px;
+    resize: none;
+}
+
+.editor-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}

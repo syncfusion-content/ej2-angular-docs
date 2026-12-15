@@ -1,7 +1,6 @@
 import { AIAssistViewModule } from '@syncfusion/ej2-angular-interactive-chat';
 import { Component, ViewChild } from '@angular/core';
-import { AIAssistViewComponent } from '@syncfusion/ej2-angular-interactive-chat';
-import { RemovingEventArgs } from '@syncfusion/ej2-inputs';
+import { AIAssistViewComponent, AttachmentRemovingEventArgs } from '@syncfusion/ej2-angular-interactive-chat';
 
 @Component({
     imports: [ AIAssistViewModule ],
@@ -15,7 +14,7 @@ export class AppComponent {
     @ViewChild('aiAssistViewComponent')
     public aiAssistViewComponent!: AIAssistViewComponent;
 
-    public onAttachmentRemoving = (args: RemovingEventArgs) => {
+    public onAttachmentRemoving = (args: AttachmentRemovingEventArgs) => {
         // Your required action here
     };
     public onPromptRequest = () => {

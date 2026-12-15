@@ -17,11 +17,13 @@ The following table explains Injectable components module name and built-in comp
 | **Injectable Components** | **Built in Components** |
 |-----------------------|---------------------|
 | [AutoComplete](../auto-complete)  (`AutoComplete`)        | [TextBox](../textbox)  (`Text`)             |
-| [ComboBox](../combo-box)  (`ComboBox`)              | [DatePicker](../datepicker)  (`Date`)        |
-| [MultiSelect](../multi-select)   (`MultiSelect`)        | [DateTimePicker](../datetimepicker)   (`DateTime`)     |
-| [TimePicker](../timepicker)   (`Time`)         | [DropDownList](../drop-down-list)  (`DropDownList`)      |
-| [DateRangePicker](../daterangepicker)   (`DateRange`)       | [MaskedTextBox](../maskedtextbox)   (`Mask`)      |
-| [Slider](../range-slider/getting-started)   (`Slider`)             | [NumericTextBox](../numerictextbox)   (`Numeric`)    |
+| [ComboBox](../combo-box)  (`ComboBox`)              | [DropDownList](../drop-down-list)  (`DropDownList`)      |
+| [DatePicker](../datepicker)  (`Date`)        | [MaskedTextBox](../maskedtextbox)   (`Mask`)      |
+| [DateTimePicker](../datetimepicker)   (`DateTime`)     | [NumericTextBox](../numerictextbox)   (`Numeric`)    |
+| [MultiSelect](../multi-select)   (`MultiSelect`)        |                     |
+| [TimePicker](../timepicker)   (`Time`)         |                     |
+| [DateRangePicker](../daterangepicker)   (`DateRange`)       |                     |
+| [Slider](../range-slider/getting-started)   (`Slider`)             |                     |
 | [Rte](../rich-text-editor)     (`RTE`)              |                     |
 | [ColorPicker](../color-picker)    (`Color`)       |                     |
 
@@ -43,14 +45,16 @@ In the following sample, built-in and injectable based **In-place Editor** compo
 
 Component properties and events can be customized using the **In-place Editor** [model](https://ej2.syncfusion.com/angular/documentation/api/inplace-editor#model) property.
 
-In the following code, the [type](../in-place-editor/controls#types) defined as the `Date` and `DatePicker` properties are configured through [model](https://ej2.syncfusion.com/angular/documentation/api/inplace-editor#model) property to customize the [DatePicker](https://ej2.syncfusion.com/angular/documentation/api/datepicker) component at **In-place Editor**.
+In the following code, the `DatePickerService` is injected, the [type](../in-place-editor/controls#types) defined as the `Date` and `DatePicker` properties are configured through [model](https://ej2.syncfusion.com/angular/documentation/api/inplace-editor#model) property to customize the [DatePicker](https://ej2.syncfusion.com/angular/documentation/api/datepicker) component at **In-place Editor**.
 
 ```typescript
 
 import { Component } from '@angular/core';
+import { DatePickerService } from '@syncfusion/ej2-angular-inplace-editor';
 
 @Component({
     selector: 'app-root',
+    providers: [DatePickerService],
     template: `
       <ejs-inplaceeditor id="element" type="Date" [model]="dateModel" [value]='dateValue'></ejs-inplaceeditor>
     `

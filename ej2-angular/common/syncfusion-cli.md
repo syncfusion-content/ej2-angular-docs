@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Syncfusion® CLI in Angular
 
-The **Syncfusion<sup style="font-size:70%">&reg;</sup> CLI** is a command-line tool that helps developers create, configure, and manage Angular projects with Syncfusion<sup style="font-size:70%">&reg;</sup> Angular components. It simplifies project setup by enabling developers to scaffold Angular applications, add ready-to-use Syncfusion<sup style="font-size:70%">&reg;</sup> Angular components, configure themes, set up Syncfusion<sup style="font-size:70%">&reg;</sup> MCP assistants, and install Syncfusion<sup style="font-size:70%">&reg;</sup> component skills, manage accounts and licenses, and check for CLI updates.
+The **Syncfusion<sup style="font-size:70%">&reg;</sup> CLI** is a command-line tool that helps developers create, configure, and manage Angular projects with Syncfusion<sup style="font-size:70%">&reg;</sup> Angular components. It simplifies project setup by enabling developers to scaffold Angular applications, add ready-to-use Syncfusion<sup style="font-size:70%">&reg;</sup> Angular components, configure themes, set up Syncfusion<sup style="font-size:70%">&reg;</sup> MCP assistants, install Syncfusion<sup style="font-size:70%">&reg;</sup> component skills, manage accounts and licenses, and check for CLI updates.
 
 For Angular development, the Syncfusion<sup style="font-size:70%">&reg;</sup> CLI scaffolds the Angular project and then layers on the recommended Syncfusion project structure, predefined templates, and the required component setup. By using the Syncfusion<sup style="font-size:70%">&reg;</sup> CLI, developers can reduce manual configuration effort and quickly start building Angular projects with a recommended project structure, predefined templates, and the required component setup.
 
@@ -477,7 +477,7 @@ sf --help
 ## FAQ
 
 **Which frameworks are supported?**  
-The Syncfusion CLI supports React, Angular, Vue and TypeScript applications.
+The Syncfusion CLI supports React, Angular, Vue and TypeScript  applications.
 
 **Can I create a project without interactive prompts?**  
 Yes. Use flag mode to create projects non-interactively. For Angular, pass `--framework angular` along with the desired options.

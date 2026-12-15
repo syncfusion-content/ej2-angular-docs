@@ -30,7 +30,9 @@ The [bannerTemplate](../api/ai-assistview#bannertemplate) property allows for th
 
 ## Prompt item template
 
-To customize the appearance of prompt items, use the [promptItemTemplate](../api/ai-assistview#promptitemtemplate) with an `ng-template` directive. The template's context provides `prompt`, `toolbarItems`, and `index` items for tailored rendering.
+To customize the appearance of prompt items, use the [promptItemTemplate](../api/ai-assistview#promptitemtemplate) with an `ng-template` directive. The template's context provides the following items for tailored rendering:
+- `message`: The prompt message model
+- `prompt`: The text content of the user's message
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -46,7 +48,10 @@ To customize the appearance of prompt items, use the [promptItemTemplate](../api
 
 ## Response item template
 
-The [responseItemTemplate](../api/ai-assistview#responseitemtemplate) can be utilized with an `ng-template` directive to modify the layout of response items. The available context includes `prompt`, `response`, `index`, `toolbarItems`, and `output`.
+The [responseItemTemplate](../api/ai-assistview#responseitemtemplate) can be utilized with an `ng-template` directive to modify the layout of response items. The available context includes:
+- `message`: The response message model
+- `response`: The text content of the AI's response
+- `running`: `true` while the response is still being generated
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -78,7 +83,9 @@ The [responseAnimationTemplate](../api/ai-assistview#responseanimationtemplate) 
 
 ## Prompt suggestion item template
 
-For customizing the prompt suggestion items, the [promptSuggestionItemTemplate](../api/ai-assistview#promptsuggestionitemtemplate) can be implemented using an `ng-template` directive. The context for this template includes the `index` and `promptSuggestion` items.
+For customizing the prompt suggestion items, the [promptSuggestionItemTemplate](../api/ai-assistview#promptsuggestionitemtemplate) can be implemented using an `ng-template` directive. The context for this template includes :
+- `index`: The position of this suggestion in the suggestions list
+- `promptSuggestion`: The suggestion text (the `label` of an object item, or the string item)
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}

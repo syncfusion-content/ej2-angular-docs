@@ -1,0 +1,7 @@
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/ai-assistview/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/button/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/input/index.css';
+#wrapper {
+  margin: 0 auto;
+}
+.primitive-approval-card { max-width: 720px; margin: 0 auto; }

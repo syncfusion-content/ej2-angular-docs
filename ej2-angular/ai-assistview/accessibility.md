@@ -47,7 +47,6 @@ The AI AssistView component uses the following WAI-ARIA attributes to support as
 | `role=button` | Indicates that the element is clickable and triggers an action when activated by the user. |
 | `role=toolbar` | Specifies that the element is a toolbar. |
 | `aria-label` | Defines a string value that labels an interactive element for accessibility. |
-| `aria-orientation` | Specifies the orientation of the toolbar. |
 | `aria-disabled` | Indicates whether the toolbar or element is currently disabled and not interactive. |
 | `aria-multiline` | Indicates that a textbox accepts multiple lines of input or only a single line. |
 
