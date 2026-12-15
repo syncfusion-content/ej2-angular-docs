@@ -18,6 +18,18 @@ You can switch to the **Preview** tab to see a live preview of the form. This vi
 
 ![Preview in Form Builder](./images/form-builder-preview.gif)
 
+### Device tabs
+
+The preview area provides desktop, tablet, and mobile device tabs. Use these modes to validate how the form responds to different viewport sizes without changing the form schema.
+
+| Mode | Use it to validate |
+|---|---|
+| Desktop | Full-width layouts, side-by-side fields, and large form containers |
+| Tablet | Medium-width layouts and fields that need to reflow |
+| Mobile | Narrow layouts, labels, input widths, validation messages, and touch-friendly controls |
+
+Select a device tab to change the preview viewport. The form is rendered with the same schema in each mode, so the device tabs help you verify responsive layout before the form is published.
+
 ## Disabling the preview
 
 The preview option can be disabling by setting the [enablePreview](https://ej2.syncfusion.com/angular/documentation/api/form-builder/index-default#enablepreview) property to `false`. The default value is `true`.

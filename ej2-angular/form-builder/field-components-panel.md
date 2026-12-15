@@ -62,6 +62,8 @@ The Advanced category contains more specialized input components.
 | Color Picker | `colorPicker` | Hidden |
 | Rich Text Editor | `richTextEditor` | Hidden |
 | Data Grid | `dataGrid` | Hidden |
+| Dynamic Panel | `dynamicPanel` | Visible |
+| Matrix | `matrix` | Hidden |
 
 ### Layout
 
