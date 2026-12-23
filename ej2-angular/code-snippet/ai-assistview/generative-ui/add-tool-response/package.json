@@ -22,6 +22,7 @@
     "@syncfusion/ej2-angular-layouts": "*",
     "@syncfusion/ej2-angular-circulargauge": "*",
     "@syncfusion/ej2-interactive-chat": "*",
+    "@syncfusion/ej2-progressbar": "*",
     "@syncfusion/ej2-inputs": "*",
     "@syncfusion/ej2-navigations": "*",
     "@syncfusion/ej2-notifications": "*",
