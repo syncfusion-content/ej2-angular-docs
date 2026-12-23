@@ -107,10 +107,10 @@ The options in this sample mean:
 |---|---|---|
 | `name` | `'orders'` | The name the AI assistant sees. Tools appear as `orders_sortByColumn`, `orders_filterByColumn` and so on. |
 | `context` | A function that returns `{ userId: 'u-101', roles: ['Reader'] }` | Tells WebMCP who the signed-in user is. In your app, return the real user. |
-| `rolePermissions` | `Reader: ['grid.data.read', 'grid.view.update']` | Lets the `Reader` role read rows, and sort, filter and page. It cannot change data. |
+| `rolePermissions` | `Reader: ['grid.data.read', 'grid.view.update']` | Lets the `Reader` role read rows, and sort and filter. It cannot change data. |
 | `fields` | Every column set to `'public'` | Lists the columns the AI assistant may see. |
 
-> Each tool needs its Grid feature. This sample turns on `allowSorting`, `allowFiltering` and `allowPaging` and provides their services (`SortService`, `FilterService` and `PageService`). If a feature is off, its tool fails with a message that names the missing module.
+> Each tool needs its Grid feature. This sample turns on `allowSorting` and `allowFiltering` and provides their services (`SortService` and `FilterService`). If a feature is off, its tool fails with a message that names the missing module.
 
 ### Step 4: Run the application
 

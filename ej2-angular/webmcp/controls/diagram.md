@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read the diagram, select nodes, zoom and pan, create nodes and connectors, or export and print the diagram.
 
-## Step 1: Register the Diagram
+## Register the Diagram
 
 Add the Diagram to the page. Then load its tools with `DiagramWebMcp` and connect it with the `ejsWebMcp` directive.
 
@@ -74,7 +74,7 @@ These tools change the Diagram's data. Tools marked **Yes** under **Requires app
 | `createSpecializedRelationship` | Adds an ER, UML class or BPMN relationship between two Diagram nodes, after approval. | Yes | Yes |
 | `arrangeAndAlignObjects` | Aligns, distributes or sizes Diagram objects (the given ids, or the selection), after approval. | Yes | Yes |
 | `arrangeZOrder` | Changes the stacking order of Diagram objects (the given ids, or the selection), after approval. | Yes | Yes |
-| `manageGroupsAndHierarchies` | Groups or ungroups Diagram nodes, or adds or removes children of a Diagram group, after approval. | Yes | Yes |
+| `manageGroupsAndHierarchies` | Groups Diagram nodes or removes their grouping, or adds or removes children of a Diagram group, after approval. | Yes | Yes |
 | `manageAnnotationsAndLabels` | Adds, updates or deletes a label on a Diagram node or connector, after approval. | Yes | Yes |
 | `managePorts` | Adds connection ports to a Diagram node, or removes one, after approval. | Yes | Yes |
 | `manageLayers` | Adds or removes a Diagram layer, or moves Diagram objects into a layer, after approval. | Yes | Yes |

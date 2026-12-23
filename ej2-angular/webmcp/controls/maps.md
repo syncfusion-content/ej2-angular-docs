@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read map settings and layer data, zoom and pan, replace layer data, add or remove layers and markers, or export and print the map.
 
-## Step 1: Register the Maps
+## Register the Maps
 
 Add the Maps to the page. Then load its tools with `MapsWebMcp` and register it with `WebMcp.register` in its `loaded` event.
 
@@ -67,7 +67,7 @@ These tools change what the user sees. They do not change data and do not ask th
 | `pan` | Pans the Maps one step in a direction. | Yes |
 | `resetZoom` | Resets the Maps zoom and centre to the view it had when it was registered. | Yes |
 | `selectShape` | Selects or deselects Maps shapes whose shape-data property matches a value (for example name = "France"). | Yes |
-| `updateLayer` | Updates Maps layer settings: visibility, shape colours and colour mapping, data labels, tooltip, selection, highlight. | Yes |
+| `updateLayer` | Updates Maps layer settings: visibility, shape colors and color mapping, data labels, tooltip, selection, highlight. | Yes |
 
 ### Data editing tools
 
@@ -75,7 +75,7 @@ These tools change the Maps' data. Tools marked **Yes** under **Requires approva
 
 | Tool | What it does | Enabled by default | Requires approval |
 |---|---|---|---|
-| `updateLayerDataSource` | Replaces the rows of a Maps layer (they drive shape colours, bubbles and labels). | Yes | Yes |
+| `updateLayerDataSource` | Replaces the rows of a Maps layer (they drive shape colors, bubbles and labels). | Yes | Yes |
 | `addLayer` | Adds an https tile layer to the Maps. | Yes | Yes |
 | `removeLayer` | Removes a Maps layer. | Yes | Yes |
 | `addMarkers` | Adds a marker group with latitude/longitude rows to a Maps layer. | Yes | Yes |
@@ -118,7 +118,7 @@ Ask the AI assistant in natural language. For example, it can use these tools:
 
 * `getInfo`: Returns the Maps configuration: layers, marker groups, zoom state, centre and projection.
 * `zoomToCoordinates`: Zooms the Maps to fit a latitude/longitude bounding box.
-* `updateLayerDataSource`: Replaces the rows of a Maps layer (they drive shape colours, bubbles and labels).
+* `updateLayerDataSource`: Replaces the rows of a Maps layer (they drive shape colors, bubbles and labels).
 
 More in [Prompt examples](../prompt-examples).
 

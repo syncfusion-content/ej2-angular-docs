@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
-import { GridModule, SortService, FilterService, PageService } from '@syncfusion/ej2-angular-grids';
+import { GridModule, SortService, FilterService } from '@syncfusion/ej2-angular-grids';
 import { WebMcp, GridWebMcp, EjsWebMcpDirective, RegisterOptions } from '@syncfusion/ej2-angular-webmcp';
 
 WebMcp.Inject(GridWebMcp);
 
 @Component({
     imports: [GridModule, EjsWebMcpDirective],
-    providers: [SortService, FilterService, PageService],
+    providers: [SortService, FilterService],
     standalone: true,
     selector: 'app-root',
-    template: `<ejs-grid #grid [ejsWebMcp]="grid" [webMcpOptions]="webMcpOptions" [dataSource]="orders" [allowSorting]="true" [allowFiltering]="true" [allowPaging]="true">
+    template: `<ejs-grid #grid [ejsWebMcp]="grid" [webMcpOptions]="webMcpOptions" [dataSource]="orders" [allowSorting]="true" [allowFiltering]="true">
         <e-columns>
             <e-column field="OrderID" headerText="Order ID" [isPrimaryKey]="true" width="100"></e-column>
             <e-column field="CustomerName" headerText="Customer" width="150"></e-column>

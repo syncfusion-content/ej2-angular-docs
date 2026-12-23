@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read nodes and links, add or remove nodes, or add and update links.
 
-## Step 1: Register the Sankey Chart
+## Register the Sankey Chart
 
 Add the Sankey Chart to the page. Then load its tools with `SankeyWebMcp` and register it with `WebMcp.register` in its `loaded` event.
 

@@ -1,1 +1,12 @@
 @import 'node_modules/@syncfusion/ej2-material3-theme/styles/material3.css';
+
+/* The Dialog centers itself in the body, so the body must fill the preview frame. */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 320px;
+}

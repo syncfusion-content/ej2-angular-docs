@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read page details, page text, form fields and annotations, go to pages and bookmarks, search and zoom, add, update or delete annotations and redactions, or download, print and copy text.
 
-## Step 1: Register the PDF Viewer
+## Register the PDF Viewer
 
 Add the PDF Viewer to the page. Then load its tools with `PdfViewerWebMcp` and connect it with the `ejsWebMcp` directive.
 
@@ -75,10 +75,10 @@ These tools change the PDF Viewer's data. Tools marked **Yes** under **Requires 
 | Tool | What it does | Enabled by default | Requires approval |
 |---|---|---|---|
 | `addAnnotation` | Adds one annotation to a page of the PdfViewer document. | Yes | No |
-| `updateAnnotation` | Changes the bounds, colours, opacity, thickness, text or font of one PdfViewer annotation. | Yes | No |
+| `updateAnnotation` | Changes the bounds, colors, opacity, thickness, text or font of one PdfViewer annotation. | Yes | No |
 | `deleteAnnotations` | Deletes PdfViewer annotations by id, after approval. | Yes | Yes |
 | `addRedaction` | Marks PdfViewer content for redaction: an area of a page, whole pages, or every match of a text (at most 100 marks). | Yes | No |
-| `updateRedaction` | Changes the bounds, fill, overlay text or font colour of one PdfViewer redaction mark. | Yes | No |
+| `updateRedaction` | Changes the bounds, fill, overlay text or font color of one PdfViewer redaction mark. | Yes | No |
 | `applyRedactions` | Applies every PdfViewer redaction mark, after approval. | Yes | Yes |
 | `addFormField` | Adds one form field to the PdfViewer document, by type, unique name, page and bounds. | Yes | No |
 | `updateFormField` | Changes one PdfViewer form field: bounds, value, tooltip, limits, visibility, options, or locks it. | Yes | No |

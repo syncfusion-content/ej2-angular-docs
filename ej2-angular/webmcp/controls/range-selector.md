@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read settings and the selected data, set or reset the range, select a period, update the series, replace the data, or export and print the component.
 
-## Step 1: Register the Range Selector
+## Register the Range Selector
 
 Add the Range Selector to the page. Then load its tools with `RangeNavigatorWebMcp` and register it with `WebMcp.register` in its `loaded` event.
 
@@ -65,7 +65,7 @@ These tools change what the user sees. They do not change data and do not ask th
 | `setRange` | Selects a range in the RangeNavigator, clamped to its data range. | Yes |
 | `resetRange` | Selects the full data range of the RangeNavigator. | Yes |
 | `selectPeriod` | Applies one period-selector button of the RangeNavigator. | Yes |
-| `updateSeries` | Updates one RangeNavigator series: type (Line, Area, StepLine), colours, width, fields. | Yes |
+| `updateSeries` | Updates one RangeNavigator series: type (Line, Area, StepLine), colors, width, fields. | Yes |
 | `updateAxis` | Updates the RangeNavigator axis: minimum, maximum, interval, labels, grouping. | Yes |
 
 ### Data editing tools

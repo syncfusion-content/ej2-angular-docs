@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read cards, show or hide columns, open and close card dialogs, or add, update and delete cards and columns.
 
-## Step 1: Register the Kanban
+## Register the Kanban
 
 Add the Kanban to the page. Then load its tools with `KanbanWebMcp` and connect it with the `ejsWebMcp` directive.
 
@@ -37,7 +37,7 @@ The options in this sample mean:
 | Option | What it does |
 |---|---|
 | `name` | The name the AI assistant sees. Its tools appear with this name as a prefix. |
-| `context` | Returns the signed-in user and their roles. Here the user has the `Reader` role. |
+| `context` | Returns the signed-in user and their roles. Here the user has the `Editor` role, so the AI assistant can add, update, move and delete cards. For a read-only user, return `roles: ['Reader']` instead. |
 | `rolePermissions` | Lists what each role may do. `Reader` can read and change the view; `Editor` can use every tool. See [Permissions](#permissions). |
 | `onApprove` | Asks the user to approve before a change or export runs. The tool runs only when it returns `true`. See [Approvals](../approvals). |
 

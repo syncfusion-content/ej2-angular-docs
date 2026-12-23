@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read the dialog's state and content, show or hide it, or click one of its buttons.
 
-## Step 1: Register the Dialog
+## Register the Dialog
 
 Add the Dialog to the page. Then load its tools with `DialogWebMcp` and connect it with the `ejsWebMcp` directive.
 

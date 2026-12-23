@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read current, visible, selected or checked records, sort and filter, edit, add or delete records, or export the data.
 
-## Step 1: Register the Tree Grid
+## Register the Tree Grid
 
 Add the Tree Grid to the page. Then load its tools with `TreeGridWebMcp` and connect it with the `ejsWebMcp` directive.
 

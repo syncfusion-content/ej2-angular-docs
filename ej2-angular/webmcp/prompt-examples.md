@@ -122,5 +122,5 @@ Requests work best when they are specific.
 
 ## See also
 
-* [All components](./controls)
+* [All components](./all-controls)
 * [Approvals](./approvals)

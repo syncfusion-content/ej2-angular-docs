@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read and validate the form schema, select fields, open the preview, edit form or code view, or add, remove and replace fields.
 
-## Step 1: Register the Form Builder
+## Register the Form Builder
 
 Add the Form Builder to the page. Then load its tools with `FormBuilderWebMcp` and connect it with the `ejsWebMcp` directive.
 

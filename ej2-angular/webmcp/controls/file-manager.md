@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read the current folder and selected files, navigate folders and open files, create, rename or delete items, or download and upload files.
 
-## Step 1: Register the File Manager
+## Register the File Manager
 
 Add the File Manager to the page. Then load its tools with `FileManagerWebMcp` and connect it with the `ejsWebMcp` directive.
 

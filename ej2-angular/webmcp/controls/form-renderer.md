@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read the form's schema, data, validation errors and visible fields, move between pages, validate fields, set field values, reset the form, or send it.
 
-## Step 1: Register the Form Renderer
+## Register the Form Renderer
 
 Add the Form Renderer to the page. Then load its tools with `FormRendererWebMcp` and connect it with the `ejsWebMcp` directive.
 

@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read series, axes, indicators and strip lines, show or hide series, zoom, change titles, add or remove series, update data, or export the chart.
 
-## Step 1: Register the Chart
+## Register the Chart
 
 Add the Chart to the page. Then load its tools with `ChartWebMcp` and register it with `WebMcp.register` in its `loaded` event.
 
@@ -72,7 +72,7 @@ These tools change what the user sees. They do not change data and do not ask th
 | `setZoom` | Zooms a Chart axis: x or y, or a named axis. | Yes |
 | `resetZoom` | Resets the zoom of one Chart axis, or of every axis. | Yes |
 | `updateTitle` | Sets the Chart title and, optionally, its subtitle. | Yes |
-| `updateSeries` | Changes how a Chart series looks (type, name, colour, width, opacity, axes). | Yes |
+| `updateSeries` | Changes how a Chart series looks (type, name, color, width, opacity, axes). | Yes |
 | `showTooltip` | Shows the Chart tooltip at a point or a position. | No |
 | `hideTooltip` | Hides the Chart tooltip. | No |
 | `selectPoints` | Selects Chart points by series and point index. | Yes |

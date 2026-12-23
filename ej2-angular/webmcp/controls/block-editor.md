@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read the blocks or HTML, select content, add, insert, update or replace blocks, and print the content.
 
-## Step 1: Register the Block Editor
+## Register the Block Editor
 
 Add the Block Editor to the page. Then load its tools with `BlockEditorWebMcp` and connect it with the `ejsWebMcp` directive.
 
@@ -53,7 +53,7 @@ These tools return data or settings. They never change anything.
 |---|---|---|
 | `inspectBlockEditor` | Returns the BlockEditor document outline (block ids, types and nesting, no text), the selected block ids, the read-only state and the editor settings. | Yes |
 | `getBlockEditorBlocks` | Returns the BlockEditor blocks as block JSON, for the whole document or for one block and its children. Returns full records; see [Protect data fields](../protect-data-fields). | Yes |
-| `getBlockEditorHtml` | Returns one slice of the BlockEditor document, or of one block, serialised as HTML. Returns full records; see [Protect data fields](../protect-data-fields). | Yes |
+| `getBlockEditorHtml` | Returns one slice of the BlockEditor document, or of one block, serialized as HTML. Returns full records; see [Protect data fields](../protect-data-fields). | Yes |
 
 ### View tools
 

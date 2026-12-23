@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read tasks, task details and critical tasks, expand and collapse the task hierarchy, filter and sort, create, update, split or delete tasks, or export to Excel, CSV or PDF.
 
-## Step 1: Register the Gantt Chart
+## Register the Gantt Chart
 
 Add the Gantt Chart to the page. Then load its tools with `GanttWebMcp` and connect it with the `ejsWebMcp` directive.
 

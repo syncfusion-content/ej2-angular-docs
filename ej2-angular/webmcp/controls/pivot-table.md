@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to add, remove and move fields between axes, filter the report, replace the data source, or export to Excel, PDF or CSV.
 
-## Step 1: Register the Pivot Table
+## Register the Pivot Table
 
 Add the Pivot Table to the page. Then load its tools with `PivotViewWebMcp` and connect it with the `ejsWebMcp` directive.
 

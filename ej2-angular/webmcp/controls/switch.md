@@ -14,7 +14,7 @@ WebMCP enables an AI assistant in the browser work with the Syncfusion® Angular
 
 Once connected, a user can ask the AI assistant to read the switch state, change its labels, turn it on or off, or enable and disable it.
 
-## Step 1: Register the Switch
+## Register the Switch
 
 Add the Switch to the page. Then load its tools with `SwitchWebMcp` and connect it with the `ejsWebMcp` directive.
 
