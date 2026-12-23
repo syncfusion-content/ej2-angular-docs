@@ -6,7 +6,7 @@ import { AIAssistViewComponent, AIAssistViewModule } from '@syncfusion/ej2-angul
     standalone: true,
     selector: 'app-root',
     // specifies the template string for the AI AssistView component
-    template: `<ejs-aiassistview id="aiAssistView" #aiAssistViewComponent [promptSuggestions]="promptSuggestions" (promptRequest)="onPromptRequest()"></ejs-aiassistview>`
+    template: `<ejs-aiassistview id="aiAssistView" #aiAssistViewComponent [promptSuggestions]="promptSuggestions" [libraryLoaders]="libraryLoaders" (promptRequest)="onPromptRequest()"></ejs-aiassistview>`
 })
 
 export class AppComponent {
@@ -14,6 +14,11 @@ export class AppComponent {
     public aiAssistViewComponent!: AIAssistViewComponent;
 
     public promptSuggestions: string[] = ['Draw a CI/CD pipeline as a flowchart'];
+
+    // loads Mermaid on demand so that ```mermaid blocks in responses are rendered as diagrams
+    public libraryLoaders: any = {
+        mermaid: () => import('mermaid').then(module => module.default)
+    };
 
     public onPromptRequest = () => {
         setTimeout(() => {
