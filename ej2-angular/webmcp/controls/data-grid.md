@@ -237,7 +237,7 @@ More in [Prompt examples](../prompt-examples).
 
 ## See also
 
-* [All components](../controls)
+* [Supported components](../all-controls)
 * [Tree Grid](./tree-grid)
 * [Approvals](../approvals)
 * [Protect data fields](../protect-data-fields)

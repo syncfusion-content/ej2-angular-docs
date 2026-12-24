@@ -43,13 +43,13 @@ You decide what an AI assistant can do on your page. No action is permitted unti
 
 ## Supported components
 
-WebMCP supports 25 Syncfusion® Angular components.
+WebMCP supports 30 Syncfusion® Angular components.
 
-* **Data:** [Data Grid](./controls/data-grid), [Tree Grid](./controls/tree-grid), [Gantt Chart](./controls/gantt-chart), [Scheduler](./controls/scheduler), [Kanban](./controls/kanban), [Pivot Table](./controls/pivot-table), [Spreadsheet](./controls/spreadsheet), [Query Builder](./controls/query-builder), [File Manager](./controls/file-manager)
+* **Data:** [Data Grid](./controls/data-grid), [Tree Grid](./controls/tree-grid), [Gantt Chart](./controls/gantt-chart), [Scheduler](./controls/scheduler), [Kanban](./controls/kanban), [Pivot Table](./controls/pivot-table), [Spreadsheet](./controls/spreadsheet), [Query Builder](./controls/query-builder), [File Manager](./controls/file-manager), [ListView](./controls/list-view)
 * **Forms:** [Form Builder](./controls/form-builder), [Form Renderer](./controls/form-renderer)
-* **Documents and editors:** [DOCX Editor](./controls/docx-editor), [PDF Viewer](./controls/pdf-viewer), [Rich Text Editor](./controls/rich-text-editor), [Block Editor](./controls/block-editor)
+* **Documents and editors:** [DOCX Editor](./controls/docx-editor), [PDF Viewer](./controls/pdf-viewer), [Rich Text Editor](./controls/rich-text-editor), [Block Editor](./controls/block-editor), [Image Editor](./controls/image-editor)
 * **Charts, maps and diagrams:** [Chart](./controls/chart), [Accumulation Chart](./controls/accumulation-chart), [Stock Chart](./controls/stock-chart), [Range Selector](./controls/range-selector), [Sankey Chart](./controls/sankey-chart), [Maps](./controls/maps), [Diagram](./controls/diagram)
-* **Layout and inputs:** [Ribbon](./controls/ribbon), [Dialog](./controls/dialog), [Switch](./controls/switch)
+* **Layout and inputs:** [Ribbon](./controls/ribbon), [Dialog](./controls/dialog), [Switch](./controls/switch), [DropDownButton](./controls/drop-down-button), [AutoComplete](./controls/auto-complete), [NumericTextBox](./controls/numerictextbox)
 
 ## Key terms
 

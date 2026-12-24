@@ -58,7 +58,7 @@ Each permission is named `<component>.<area>.<action>`. The Data Grid permission
 | `grid.rows.delete` | Delete records. |
 | `grid.rows.export` | Export, copy and print. |
 
-Every component page lists its own permissions. See [All components](./all-controls).
+Every component page lists its own permissions. See [Supported components](./all-controls).
 
 ## Step 2: Block a permission for everyone
 

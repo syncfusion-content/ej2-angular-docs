@@ -1,16 +1,16 @@
 ---
 layout: post
-title: All components in Angular WebMCP | Syncfusion
-description: The 25 Syncfusion Angular components that support WebMCP, with their tool counts and the module to inject for each.
+title: Supported components in Angular WebMCP | Syncfusion
+description: The 30 Syncfusion Angular components that support WebMCP, with their tool counts and the module to inject for each.
 control: WebMCP
 platform: ej2-angular
 documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# All components in Angular WebMCP
+# Supported components in Angular WebMCP
 
-WebMCP supports 25 Syncfusion® Angular components. Each component provides its own tools. A tool is one action an AI assistant can take, such as sorting a Data Grid or adding a Scheduler event.
+WebMCP supports 30 Syncfusion® Angular components. Each component provides its own tools. A tool is one action an AI assistant can take, such as sorting a Data Grid or adding a Scheduler event.
 
 The following table lists each component with its number of tools. The columns mean:
 
@@ -29,12 +29,14 @@ The following table lists each component with its number of tools. The columns m
 | [Spreadsheet](./controls/spreadsheet) | 28 | 20 | 0 |
 | [Query Builder](./controls/query-builder) | 20 | 8 | 0 |
 | [File Manager](./controls/file-manager) | 20 | 5 | 7 |
+| [ListView](./controls/list-view) | 18 | 0 | 1 |
 | [Form Builder](./controls/form-builder) | 14 | 5 | 1 |
 | [Form Renderer](./controls/form-renderer) | 13 | 4 | 0 |
 | [DOCX Editor](./controls/docx-editor) | 27 | 11 | 4 |
 | [PDF Viewer](./controls/pdf-viewer) | 25 | 7 | 0 |
 | [Rich Text Editor](./controls/rich-text-editor) | 19 | 14 | 2 |
 | [Block Editor](./controls/block-editor) | 13 | 8 | 1 |
+| [Image Editor](./controls/image-editor) | 24 | 20 | 0 |
 | [Chart](./controls/chart) | 32 | 9 | 2 |
 | [Accumulation Chart](./controls/accumulation-chart) | 13 | 3 | 0 |
 | [Stock Chart](./controls/stock-chart) | 11 | 2 | 0 |
@@ -45,6 +47,9 @@ The following table lists each component with its number of tools. The columns m
 | [Ribbon](./controls/ribbon) | 21 | 7 | 0 |
 | [Dialog](./controls/dialog) | 5 | 1 | 0 |
 | [Switch](./controls/switch) | 5 | 3 | 2 |
+| [DropDownButton](./controls/drop-down-button) | 5 | 0 | 1 |
+| [AutoComplete](./controls/auto-complete) | 13 | 7 | 4 |
+| [NumericTextBox](./controls/numerictextbox) | 8 | 7 | 1 |
 
 ## Tool categories
 
@@ -78,12 +83,14 @@ Each component type has its own WebMCP module. Inject the module of each compone
 | Spreadsheet | `SpreadsheetWebMcp` |
 | Query Builder | `QueryBuilderWebMcp` |
 | File Manager | `FileManagerWebMcp` |
+| ListView | `ListViewWebMcp` |
 | Form Builder | `FormBuilderWebMcp` |
 | Form Renderer | `FormRendererWebMcp` |
 | DOCX Editor | `DocumentEditorWebMcp` |
 | PDF Viewer | `PdfViewerWebMcp` |
 | Rich Text Editor | `RichTextEditorWebMcp` |
 | Block Editor | `BlockEditorWebMcp` |
+| Image Editor | `ImageEditorWebMcp` |
 | Chart | `ChartWebMcp` |
 | Accumulation Chart | `AccumulationChartWebMcp` |
 | Stock Chart | `StockChartWebMcp` |
@@ -94,6 +101,9 @@ Each component type has its own WebMCP module. Inject the module of each compone
 | Ribbon | `RibbonWebMcp` |
 | Dialog | `DialogWebMcp` |
 | Switch | `SwitchWebMcp` |
+| DropDownButton | `DropDownButtonWebMcp` |
+| AutoComplete | `AutoCompleteWebMcp` |
+| NumericTextBox | `NumericTextBoxWebMcp` |
 
 ## See also
 

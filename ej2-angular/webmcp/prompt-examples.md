@@ -112,6 +112,56 @@ The following requests apply to the [Chart](./controls/chart).
 | "Zoom into March to June." | `setZoom` | No |
 | "Export the chart as PNG." | `export` | Yes |
 
+## ListView
+
+The following requests apply to the [ListView](./controls/list-view).
+
+| Prompt | Tools used | Requires approval |
+|---|---|---|
+| "Which tasks are on the list?" | `getCurrentViewItems` | No |
+| "Check the pull request task." | `checkItem` | No |
+| "Sort the list from A to Z." | `setSortOrder` | No |
+
+## Image Editor
+
+The following requests apply to the [Image Editor](./controls/image-editor).
+
+| Prompt | Tools used | Requires approval |
+|---|---|---|
+| "Rotate the image to the right." | `rotateImage` | Yes |
+| "Crop the image to a square." | `cropImage` | Yes |
+| "Zoom in on the image." | `zoomImage` | No |
+| "Download the image as PNG." | `exportImage` | Yes |
+
+## DropDownButton
+
+The following requests apply to the [DropDownButton](./controls/drop-down-button).
+
+| Prompt | Tools used | Requires approval |
+|---|---|---|
+| "What can I do from the Actions menu?" | `getDropDownButtonItems` | No |
+| "Open the Actions menu." | `openDropDownButtonPopup` | No |
+
+## AutoComplete
+
+The following requests apply to the [AutoComplete](./controls/auto-complete).
+
+| Prompt | Tools used | Requires approval |
+|---|---|---|
+| "Which fruits can I choose?" | `listSuggestions` | No |
+| "Choose Banana." | `setValue` | Yes |
+| "Clear the fruit." | `clearValue` | Yes |
+
+## NumericTextBox
+
+The following requests apply to the [NumericTextBox](./controls/numerictextbox).
+
+| Prompt | Tools used | Requires approval |
+|---|---|---|
+| "What is the quantity?" | `getNumericState` | No |
+| "Set the quantity to 25." | `setNumericValue` | Yes |
+| "Allow at most 50." | `updateRange` | Yes |
+
 ## Write effective requests
 
 Requests work best when they are specific.
@@ -122,5 +172,5 @@ Requests work best when they are specific.
 
 ## See also
 
-* [All components](./all-controls)
+* [Supported components](./all-controls)
 * [Approvals](./approvals)
