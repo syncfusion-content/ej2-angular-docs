@@ -80,7 +80,7 @@ Reference: https://ej2.syncfusion.com/angular/documentation/grid/getting-started
 
 ### IDE-Based AI
 
-IDE-integrated AI tools (GitHub Copilot, Cursor, Syncfusion Code Studio) provide real-time suggestions while you code. Most production teams use this approach because it integrates directly into their workflow.
+IDE-integrated AI tools (GitHub Copilot, Cursor, Syncfusion Bold Create) provide real-time suggestions while you code. Most production teams use this approach because it integrates directly into their workflow.
 
 **Best for:**
 - Production development
@@ -116,6 +116,9 @@ Teams benefit most from Component Skills because everyone follows the same Syncf
 
 The [MCP Server installation](https://ej2.syncfusion.com/angular/documentation/mcp) establishes a direct connection between your IDE-integrated AI and Syncfusion documentation, enabling the AI to retrieve real-time information for unfamiliar components. Using Retrieval-Augmented Generation (RAG), it injects relevant documentation into the AI’s context to generate accurate and up-to-date code suggestions.
  
+**Connection options**
+- **Remote HTTPS:** Connects to the hosted Syncfusion MCP Server through a Streamable HTTP endpoint. Along with documentation search, it provides package upgrade support through `get_upgrade_versions` and `get_upgrade_guide`, license management through `get_license_key` and `start_trial`, and the guided migration workflow through the `upgrade_syncfusion` prompt.
+- **STDIO:** Runs the MCP Server locally through the MCP client configuration.
 
 **What you get:**
 - Complete documentation for all 145+ Angular components
