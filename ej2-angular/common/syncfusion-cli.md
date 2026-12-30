@@ -323,6 +323,8 @@ The following commands must be run inside an existing Syncfusion<sup style="font
 
 Use the `license activate` command to activate a Syncfusion<sup style="font-size:70%">&reg;</sup> license for the current project. If you are not already signed in, the command authenticates your account, downloads the license key for the currently installed package version, saves it to the `syncfusion-license.txt` file, and activates the license using the downloaded key. If no product license is available for your account, the command prompts to set up a trial license after obtaining your approval.
 
+> A user can also activate a Syncfusion license with a one-time reference token. Connect to the Syncfusion remote MCP server to obtain the reference token from the appropriate MCP tool, then run `sf license activate --token <reference>`. The reference token expires after 10 minutes and is valid for a single activation.
+
 **Syntax**
 
 {% tabs %}
